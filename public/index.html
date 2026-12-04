@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Net11 Watch Party — Watch Together. Stay Connected.</title>
+  <meta name="description" content="Private watch rooms with synchronized playback, live webcams, voice and chat." />
+  <meta name="theme-color" content="#08090d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cf6'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <header class="nav">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg></span>Net11 Party</a>
+    <nav class="nav-links">
+      <button class="btn" id="navJoin">Join room</button>
+      <button class="btn btn-primary" id="navCreate">Create room</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge eyebrow reveal">● Live sync · WebRTC cams · Group chat</span>
+      <h1 class="reveal d1">Watch Together.<br /><span class="grad">Stay Connected.</span></h1>
+      <p class="lead reveal d2">Spin up a private room, send a link, and watch in perfect sync — with everyone's webcam, voice and chat right beside the screen.</p>
+      <div class="cta reveal d3">
+        <button class="btn btn-primary btn-lg" id="heroCreate">Create Room</button>
+        <button class="btn btn-lg" id="heroJoin">Join Room</button>
+      </div>
+
+      <div class="preview glass reveal d4" aria-hidden="true">
+        <div class="preview-stage">
+          <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20"/></svg></div>
+          <div class="preview-bar"></div>
+          <div class="preview-cams"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="recentBlock" hidden>
+      <h2>Recent rooms</h2>
+      <p class="sub">Jump back into a room you've visited.</p>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+
+    <section class="block" id="how">
+      <h2>How it works</h2>
+      <p class="sub">Three steps to movie night.</p>
+      <div class="steps">
+        <article class="step glass"><div class="n">1</div><h3>Create a room</h3><p>Pick a name, optionally set a password. You become the host and control playback.</p></article>
+        <article class="step glass"><div class="n">2</div><h3>Invite friends</h3><p>Share the unique room link. Friends join in one click — no accounts, no installs.</p></article>
+        <article class="step glass"><div class="n">3</div><h3>Press play</h3><p>Load a video, or sync your Net11 tab with the companion script. Play, pause and seek stay in lock-step for everyone.</p></article>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="notice glass">
+        <strong>About Net11:</strong> net11.cc is protected by a Cloudflare browser check and can't be embedded or scraped by this app. Each viewer opens Net11 in their own tab, and the optional <a href="/companion/net11-watch-party.user.js"><strong>companion userscript</strong></a> keeps those tabs synchronized through your room. Direct video links and local files play inside the room itself.
+      </div>
+    </section>
+  </main>
+
+  <footer>Net11 Watch Party · not affiliated with Net11 · camera &amp; microphone need HTTPS or localhost</footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Watch Room — Net11 Party</title>
+  <meta name="theme-color" content="#08090d" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cf6'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/room.css" />
+</head>
+<body class="room-body">
+  <div class="ambient"></div>
+
+  <!-- Pre-join lobby -->
+  <div id="lobby" class="lobby" hidden>
+    <div class="lobby-card glass">
+      <div class="lobby-preview">
+        <video id="lobbyVideo" autoplay muted playsinline></video>
+        <div class="lobby-avatar" id="lobbyAvatar"><span>?</span></div>
+        <div class="lobby-controls" id="lobbyControls"></div>
+      </div>
+      <form class="lobby-form" id="lobbyForm">
+        <div>
+          <span class="badge" id="lobbyBadge">Room</span>
+          <h1 id="lobbyTitle">Join room</h1>
+          <p class="hint" id="lobbySub"></p>
+        </div>
+        <div class="field"><label for="lobbyName">Your name</label><input class="input" id="lobbyName" maxlength="24" placeholder="Your display name" autocomplete="nickname" required /></div>
+        <div class="field" id="lobbyPwField" hidden><label for="lobbyPw">Room password</label><input class="input" id="lobbyPw" type="password" maxlength="64" autocomplete="off" /></div>
+        <div class="error-text" id="lobbyErr"></div>
+        <div class="hint" id="lobbyMediaHint"></div>
+        <button class="btn btn-primary btn-lg" id="lobbyJoin" type="submit">Join now</button>
+        <a class="btn" href="/">Back home</a>
+      </form>
+    </div>
+  </div>
+
+  <!-- Room not found -->
+  <div id="gone" class="lobby" hidden>
+    <div class="lobby-card glass" style="grid-template-columns:1fr;text-align:center;padding:40px">
+      <h1>Room not found</h1>
+      <p class="hint">This room doesn't exist or has ended (rooms close after being empty for a while).</p>
+      <a class="btn btn-primary" href="/" style="justify-self:center">Back home</a>
+    </div>
+  </div>
+
+  <!-- The room -->
+  <div id="app" class="app" hidden>
+    <header class="topbar glass">
+      <a class="logo" href="/" title="Home" aria-label="Home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg></span></a>
+      <div class="room-title">
+        <strong id="roomName">Room</strong>
+        <span class="conn" id="conn" data-state="ok"><i></i><span id="connText">Connected</span></span>
+      </div>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+
+    <main class="layout">
+      <section class="main-col">
+        <div class="stage" id="stage"></div>
+        <section class="cams">
+          <div class="cams-head">
+            <span class="label" id="camsLabel">In the room</span>
+            <div id="camsControls"></div>
+          </div>
+          <div class="cams-grid" id="camsGrid"></div>
+        </section>
+      </section>
+
+      <aside class="side glass">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab on" data-tab="chat" aria-selected="true">Chat <span class="dot-badge" id="unread" hidden>0</span></button>
+          <button role="tab" class="tab" data-tab="people" aria-selected="false">People <span class="count" id="peopleCount">0</span></button>
+        </div>
+        <div class="panel on" id="panel-chat"></div>
+        <div class="panel people-list" id="panel-people"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/room.js"></script>
+</body>
+</html>
